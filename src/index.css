@@ -1,0 +1,284 @@
+:root {
+  --paper: #e6dece;
+  --sheet: #f6f0e4;
+  --ink: #1c1914;
+  --muted: #655e54;
+  --line: #ddd2c2;
+  --terra: #9a4318;
+  --terra-bright: #d86a2f;
+  --pine: #1b2822;
+  --cream: #f6efe2;
+  --sage: #d5e3c6;
+  --danger: #8d2d2d;
+  --field: #fffdf9;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 0% -10%, #f7f2e8 0%, transparent 60%),
+    var(--paper);
+}
+
+.page {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--terra);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: Fraunces, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+  margin-top: 32px;
+  overflow: hidden;
+  background: var(--sheet);
+  border: 1px solid #e3d8c8;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(68, 46, 22, 0.08);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.control:focus-within {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(27, 40, 34, 0.12);
+}
+
+.control[data-invalid="true"] {
+  border-color: var(--danger);
+  background: #fff8f6;
+}
+
+.affix {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+select {
+  width: auto;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.error,
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 28%),
+    var(--pine);
+  color: var(--cream);
+}
+
+.results-kicker,
+.stat span,
+.legend,
+.footnote,
+.results-context {
+  color: #c9d4c8;
+}
+
+.results-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.emi-value {
+  margin: 8px 0 0;
+  font-family: Fraunces, "Iowan Old Style", Palatino, serif;
+  font-size: clamp(2.7rem, 5vw, 3.7rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.results-context {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.stat {
+  margin: 0;
+}
+
+.stat span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+}
+
+.stat strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  height: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+  background: #31443a;
+  border-radius: 99px;
+}
+
+.bar-principal {
+  background: var(--sage);
+}
+
+.bar-interest {
+  background: var(--terra-bright);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 99px;
+}
+
+.swatch-principal {
+  background: var(--sage);
+}
+
+.swatch-interest {
+  background: var(--terra-bright);
+}
+
+.footnote {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 24px, 980px);
+    padding-top: 32px;
+  }
+
+  .calculator {
+    grid-template-columns: 1fr;
+  }
+
+  .form,
+  .results {
+    padding: 22px;
+  }
+}
